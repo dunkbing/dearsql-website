@@ -121,7 +121,7 @@ const currentYear = new Date().getFullYear();
           name: "What platforms does DearSQL run on?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "DearSQL runs natively on macOS (Metal), Linux (OpenGL), and Windows (DirectX). It is built with C++ and ImGui — no Electron or JVM. An iPad and iPhone app (Metal) is coming to the App Store.",
+            text: "DearSQL runs natively on macOS (Metal), Linux (OpenGL), and Windows (DirectX). It is built with C++ and ImGui — no Electron or JVM. An iPad and iPhone app (Metal) is on the App Store.",
           },
         },
         {
@@ -163,6 +163,20 @@ const currentYear = new Date().getFullYear();
       <p class="text-subtext0 text-sm mb-2">
         No Electron. No JVM. No bloat. Built with C++.
       </p>
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-4">
+        <a
+          id="primary-download"
+          href="#downloads"
+          class="inline-block bg-green text-crust font-bold text-sm px-4 py-2 no-underline hover:opacity-90"
+          >&darr; Download DearSQL</a
+        >
+        <span class="text-xs text-subtext0"
+          >v{latestRelease.version} &middot; free &middot; <a
+            href="#downloads"
+            class="hover:underline">all platforms</a
+          ></span
+        >
+      </div>
       <div class="flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-subtext0 mb-3">
         <span
           >* SQLite, DuckDB, PostgreSQL, MySQL, MariaDB, TiDB, CockroachDB, MongoDB, Redis, Oracle, MSSQL, Cassandra, ScyllaDB, Redshift, S3 storage</span
@@ -175,9 +189,9 @@ const currentYear = new Date().getFullYear();
       </p>
 
       <!-- Downloads -->
-      <div class="border border-surface1 bg-surface0 text-sm mt-4">
+      <div id="downloads" class="border-2 border-green bg-surface0 text-sm mt-4 scroll-mt-4">
         <div
-          class="flex items-center justify-between px-3 py-2 border-b border-surface1"
+          class="flex items-center justify-between px-3 py-2 border-b border-surface1 bg-green/10"
         >
           <p class="font-bold text-green">&gt; Downloads</p>
           <p class="text-xs text-subtext0">
@@ -266,15 +280,19 @@ const currentYear = new Date().getFullYear();
           {winSize && <span class="text-subtext0 text-xs">[{winSize}]</span>}
           <span class="os-hint hidden text-xs text-green">&larr; your system</span>
         </a>
-        <!-- link it to apps.apple.com/app/id6832471320 once the app is live -->
-        <div class="flex items-center px-3 py-2 gap-2">
+        <a
+          href="https://apps.apple.com/app/id6832471320"
+          target="_blank"
+          data-os="ios"
+          class="os-row flex items-center px-3 py-2 hover:bg-surface1 no-underline gap-2"
+        >
           <span
             ><span class="text-subtext0">* </span>iPad &amp; iPhone <span
               class="text-subtext0">(App Store)</span
             ></span
           >
-          <span class="text-subtext0 text-xs">coming soon</span>
-        </div>
+          <span class="os-hint hidden text-xs text-green">&larr; your system</span>
+        </a>
       </div>
       <script>
         // mark the row matching the visitor's platform. android also reports
@@ -284,7 +302,7 @@ const currentYear = new Date().getFullYear();
         const mobile =
           /iPhone|iPad/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1);
         const os = mobile
-          ? null
+          ? "ios"
           : /Mac/.test(ua)
           ? "mac"
           : /Win/.test(ua)
@@ -298,6 +316,13 @@ const currentYear = new Date().getFullYear();
           );
           row?.querySelector(".os-hint")?.classList.remove("hidden");
           row?.classList.add("bg-surface1");
+          const primary = document.getElementById("primary-download") as HTMLAnchorElement | null;
+          const label = { mac: "macOS", windows: "Windows", linux: "Linux", ios: "iPad & iPhone" }[os];
+          if (primary && row instanceof HTMLAnchorElement && label) {
+            primary.href = row.href;
+            if (os === "ios") primary.target = "_blank";
+            primary.innerHTML = `&darr; Download for ${label}`;
+          }
         }
       </script>
       <script>
@@ -467,7 +492,7 @@ const currentYear = new Date().getFullYear();
         </div>
         <div>
           <p class="font-bold text-text">What platforms does DearSQL run on?</p>
-          <p class="text-subtext0 mt-1">DearSQL runs natively on macOS (Metal), Linux (OpenGL), and Windows (DirectX). Built with C++ and ImGui — no Electron, no JVM, starts in under a second. An iPad and iPhone app is coming to the App Store.</p>
+          <p class="text-subtext0 mt-1">DearSQL runs natively on macOS (Metal), Linux (OpenGL), and Windows (DirectX). Built with C++ and ImGui — no Electron, no JVM, starts in under a second. An iPad and iPhone app is on the App Store.</p>
         </div>
         <div>
           <p class="font-bold text-text">Does DearSQL support SSH tunneling?</p>
