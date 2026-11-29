@@ -24,11 +24,22 @@ export const releases: Release[] = [
   // no signatures the appcast skips it too. fill in date and signatures at release
   {
     version: "0.8.2",
+    date: "2026-11-29",
     changes: [
       "SQL Server: queries returning sql_variant columns (SERVERPROPERTY, extended event settings) show their values instead of crashing on Linux or showing raw bytes.",
       "Linux: exporting tables no longer crashes when the save dialog opens.",
       "macOS 26: the app icon's background follows light and dark mode.",
     ],
+    sparkle: {
+      edSignature:
+        "w8yy1p02fVYc7IqNbPJO0Sgx/ArElffzex/Wo9uas+8BdxWGidXvUKA0regKsuMPARJGRzyu/xIAz4xPSUwIAw==",
+      length: 22053582,
+    },
+    windows: {
+      edSignature:
+        "s+aNzPSQzYC8SRP3ctIIk6dDTO96BnFat22Idd37q+isgTWmziuF0ACXgJwTzZLqbgnlnOToXze/hY0NQlGqAg==",
+      length: 15840494,
+    },
   },
   {
     version: "0.8.1",
