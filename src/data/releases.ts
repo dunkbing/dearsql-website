@@ -23,6 +23,14 @@ export const releases: Release[] = [
   // no date yet = upcoming: download links skip it, the changelog says "upcoming", and with
   // no signatures the appcast skips it too. fill in date and signatures at release
   {
+    version: "0.8.2",
+    changes: [
+      "SQL Server: queries returning sql_variant columns (SERVERPROPERTY, extended event settings) show their values instead of crashing on Linux or showing raw bytes.",
+      "Linux: exporting tables no longer crashes when the save dialog opens.",
+      "macOS 26: the app icon's background follows light and dark mode.",
+    ],
+  },
+  {
     version: "0.8.1",
     date: "2026-11-22",
     changes: [
