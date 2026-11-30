@@ -9,6 +9,9 @@ const macDmgUrl = dmgUrl(latestRelease.version);
 const linuxAppImageUrl = appImageUrl(latestRelease.version);
 const linuxArmAppImageUrl = appImageUrl(latestRelease.version, "aarch64");
 const winUrl = windowsUrl(latestRelease.version);
+// platform logos (simple-icons) as masks, so they take the text colour
+const osIcon = (name: string) =>
+  `display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;background-color:currentColor;-webkit-mask:url('/icons/${name}.svg') no-repeat center/contain;mask:url('/icons/${name}.svg') no-repeat center/contain;`;
 
 function formatSize(bytes: number): string {
   const mb = bytes / (1024 * 1024);
@@ -207,7 +210,7 @@ const currentYear = new Date().getFullYear();
           class="os-row flex items-center px-3 py-2 border-b border-surface1 hover:bg-surface1 no-underline gap-2"
         >
           <span
-            ><span class="text-subtext0">* </span>macOS <span
+            ><span style={osIcon("apple")}></span>macOS <span
               class="text-subtext0">(.dmg)</span
             ></span
           >
@@ -221,7 +224,7 @@ const currentYear = new Date().getFullYear();
             class="os-row flex items-center px-3 pt-2 pb-1 hover:bg-surface1 no-underline gap-2"
           >
             <span
-              ><span class="text-subtext0">* </span>Linux <span
+              ><span style={osIcon("linux")}></span>Linux <span
                 class="text-subtext0">(AppImage, x86_64)</span
               ></span
             >
@@ -270,10 +273,10 @@ const currentYear = new Date().getFullYear();
         <a
           href={winUrl}
           data-os="windows"
-          class="os-row flex items-center px-3 py-2 hover:bg-surface1 no-underline gap-2"
+          class="os-row flex items-center px-3 py-2 border-b border-surface1 hover:bg-surface1 no-underline gap-2"
         >
           <span
-            ><span class="text-subtext0">* </span>Windows <span
+            ><span style={osIcon("windows")}></span>Windows <span
               class="text-subtext0">({winUrl.endsWith(".exe") ? "installer" : ".msi"})</span
             ></span
           >
@@ -284,25 +287,38 @@ const currentYear = new Date().getFullYear();
           href="https://apps.apple.com/app/id6832471320"
           target="_blank"
           data-os="ios"
-          class="os-row flex items-center px-3 py-2 hover:bg-surface1 no-underline gap-2"
+          class="os-row flex items-center px-3 py-2 border-b border-surface1 hover:bg-surface1 no-underline gap-2"
         >
           <span
-            ><span class="text-subtext0">* </span>iPad &amp; iPhone <span
+            ><span style={osIcon("apple")}></span>iPad &amp; iPhone <span
               class="text-subtext0">(App Store)</span
             ></span
           >
           <span class="os-hint hidden text-xs text-green">&larr; your system</span>
         </a>
+        <div
+          data-os="android"
+          class="os-row flex items-center px-3 py-2 gap-2 text-subtext0"
+        >
+          <span
+            ><span style={osIcon("android")}></span>Android <span
+              >(coming soon)</span
+            ></span
+          >
+          <span class="os-hint hidden text-xs text-green">&larr; your system</span>
+        </div>
       </div>
       <script>
         // mark the row matching the visitor's platform. android also reports
-        // "Linux", so it has to be excluded before the linux check.
+        // "Linux", so it is checked first.
         const ua = navigator.userAgent;
-        // ipad safari says "Macintosh": touch points tell it apart; no download fits a phone or tablet
+        // ipad safari says "Macintosh": touch points tell it apart
         const mobile =
           /iPhone|iPad/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1);
         const os = mobile
           ? "ios"
+          : /Android/.test(ua)
+          ? "android"
           : /Mac/.test(ua)
           ? "mac"
           : /Win/.test(ua)

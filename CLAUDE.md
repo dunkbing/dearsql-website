@@ -100,6 +100,6 @@ Deployment is handled via `wrangler` against Cloudflare Workers — check `wrang
 ## Notes for AI agents
 
 - Do not introduce JavaScript frameworks (React/Vue/Svelte) unless asked — the site is intentionally static-first.
-- Do not add analytics or tracking scripts. The privacy policy promises none.
+- Google Tag Manager (`GTM-KQ4WB9BP`) loads on every page from `Layout.astro`; any other tracking needs the privacy page (`privacy.astro`) updated in the same change.
 - Keep new pages consistent with the existing terminal/markdown aesthetic (`##` / `###` heading prefixes via `before:content`, `[link]` brackets in the footer, monospace-friendly spacing).
 - `public/` assets are served at the site root; reference them with absolute paths (`/icon-hero.webp`).

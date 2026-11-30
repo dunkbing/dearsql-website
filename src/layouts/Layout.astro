@@ -153,6 +153,12 @@ const imageURL = new URL(image, Astro.site);
         },
       })}
     />
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-KQ4WB9BP"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
     <slot name="head" />
   </head>
   <body>
