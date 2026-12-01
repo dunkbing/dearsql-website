@@ -23,6 +23,14 @@ export const releases: Release[] = [
   // no date yet = upcoming: download links skip it, the changelog says "upcoming", and with
   // no signatures the appcast skips it too. fill in date and signatures at release
   {
+    version: "0.8.3",
+    date: "",
+    changes: [
+      "SQL editors (with any unsaved SQL), table viewers (with their filter, sort and page) and CSV files reopen when you restart DearSQL, including after an update, and each workspace keeps its own. A tab connects only when you switch to it. Turn it off in Settings → Tabs.",
+      "Table viewer: a filter that is not valid SQL shows the error instead of \"No rows match the filter\".",
+    ],
+  },
+  {
     version: "0.8.2",
     date: "2026-11-29",
     changes: [

@@ -80,6 +80,12 @@ An editor can be saved as a script with **Cmd+S** (**Ctrl+S** on Linux and Windo
 
 A saved script remembers the connection, database and schema it was written against, and reopens against the same place.
 
+### Reopening tabs
+
+When you quit and reopen DearSQL, including after an update, your SQL editors, table viewers and CSV files come back, and so does any SQL you had not saved. Each tab opens the first time you switch to it, and only then connects, so a launch with many tabs is as quick as one with none. Table viewers come back with their filter, sort and page. Each workspace keeps its own tabs, so switching workspaces no longer closes your work for good. Other tabs (MongoDB and Redis editors, assistant chats, S3 buckets, diagrams) are not reopened yet, and edits you have not saved in a table or CSV grid are not kept.
+
+Unsaved SQL is written to `~/.dearsql/session.db` a moment after you stop typing, so it also survives a crash. It stays on this device and is not synced with iCloud. To start with no tabs instead, turn off **Settings → Tabs → Reopen tabs on launch**.
+
 ## Results
 
 Results appear below the editor in the same grid used for browsing tables, so sorting, resizing and copying behave identically. Under the grid, **Data**, **JSON** and **Chart** switch between the grid, the rows as a JSON array, and a chart of them, with the row count and run time on the right. The **Excel** button next to them saves every result of the run as an Excel workbook, one sheet per result, with the same typing as [exporting a table](/docs/import-export) (desktop only). Drag the top edge of the results to resize them. Every executed query is added to **History**, the collapsible panel at the bottom of the sidebar, with its row count and duration.

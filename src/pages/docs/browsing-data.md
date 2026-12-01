@@ -41,9 +41,11 @@ The filter box takes a SQL `WHERE` expression, without the `WHERE`:
 status = 'active' and created_at > '2024-01-01'
 ```
 
-It autocompletes column names and SQL keywords as you type. Press Enter or click the magnifier to apply; the row count updates to match.
+It autocompletes column names and SQL keywords as you type. Press Enter or click the magnifier to apply; the row count updates to match. A filter that is not valid SQL shows the database's error above the grid instead of an empty result.
 
 You can also right-click a cell and filter by its value, which appends the right condition — including `IS NULL` for null cells — instead of making you type it.
+
+Table viewers reopen with their filter, sort and page when you restart DearSQL; see [Reopening tabs](/docs/sql-editor#reopening-tabs).
 
 ## Following foreign keys
 
