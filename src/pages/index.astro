@@ -95,6 +95,20 @@ const currentYear = new Date().getFullYear();
     })}
   />
   <link rel="preload" as="image" href="/sc.webp" fetchpriority="high" slot="head" />
+  <!-- Google Ads: a download click is a conversion -->
+  <script
+    is:inline
+    async
+    slot="head"
+    src="https://www.googletagmanager.com/gtag/js?id=AW-17863164815"></script>
+  <script is:inline slot="head">
+    gtag("config", "AW-17863164815");
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest && e.target.closest("a[href]");
+      if (a && /\/releases\/download\/|apps\.apple\.com/.test(a.href))
+        gtag("event", "conversion", { send_to: "AW-17863164815/uL37COi_5sIdEI-H6cVC" });
+    });
+  </script>
   <script
     is:inline
     type="application/ld+json"
