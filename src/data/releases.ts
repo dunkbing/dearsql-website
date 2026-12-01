@@ -26,7 +26,7 @@ export const releases: Release[] = [
     version: "0.8.3",
     date: "",
     changes: [
-      "SQL editors (with any unsaved SQL), table viewers (with their filter, sort and page) and CSV files reopen when you restart DearSQL, including after an update, and each workspace keeps its own. A tab connects only when you switch to it. Turn it off in Settings → Tabs.",
+      "SQL, MongoDB and Redis editors (with their unsaved text), table viewers (with their filter, sort and page) and CSV files reopen when you restart DearSQL, including after an update, and each workspace keeps its own. A tab connects only when you switch to it. Turn it off in Settings → Tabs.",
       "Table viewer: a filter that is not valid SQL shows the error instead of \"No rows match the filter\".",
     ],
   },

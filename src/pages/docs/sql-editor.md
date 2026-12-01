@@ -82,9 +82,9 @@ A saved script remembers the connection, database and schema it was written agai
 
 ### Reopening tabs
 
-When you quit and reopen DearSQL, including after an update, your SQL editors, table viewers and CSV files come back, and so does any SQL you had not saved. Each tab opens the first time you switch to it, and only then connects, so a launch with many tabs is as quick as one with none. Table viewers come back with their filter, sort and page. Each workspace keeps its own tabs, so switching workspaces no longer closes your work for good. Other tabs (MongoDB and Redis editors, assistant chats, S3 buckets, diagrams) are not reopened yet, and edits you have not saved in a table or CSV grid are not kept.
+When you quit and reopen DearSQL, including after an update, your SQL editors, MongoDB and Redis editors, table viewers and CSV files come back, and so does any query or command you had not saved or run. Each tab opens the first time you switch to it, and only then connects, so a launch with many tabs is as quick as one with none. Table viewers come back with their filter, sort and page. Each workspace keeps its own tabs, so switching workspaces no longer closes your work for good. Other tabs (assistant chats, S3 buckets, diagrams) are not reopened yet, and edits you have not saved in a table or CSV grid are not kept.
 
-Unsaved SQL is written to `~/.dearsql/session.db` a moment after you stop typing, so it also survives a crash. It stays on this device and is not synced with iCloud. To start with no tabs instead, turn off **Settings → Tabs → Reopen tabs on launch**.
+Unsaved text is written to `~/.dearsql/session.db` a moment after you stop typing, so it also survives a crash. It is encrypted there with the same key as your saved passwords, since a query or a Redis `AUTH` can contain one. It stays on this device and is not synced with iCloud. To start with no tabs instead, turn off **Settings → Tabs → Reopen tabs on launch**.
 
 ## Results
 
