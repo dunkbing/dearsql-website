@@ -25,12 +25,27 @@ export const releases: Release[] = [
   // no signatures the appcast skips it too. fill in date and signatures at release
   {
     version: "0.8.3",
-    date: "",
+    date: "2026-12-02",
     changes: [
       "SQL, MongoDB and Redis editors (with their unsaved text), table viewers (with their filter, sort and page) and CSV files reopen when you restart DearSQL, including after an update, and each workspace keeps its own. A tab connects only when you switch to it. Turn it off in Settings → Tabs.",
       "Table viewer: a filter that is not valid SQL shows the error instead of \"No rows match the filter\".",
       "Windows on ARM: a native ARM64 build, with its own installer and updates. Oracle connections are not available there, since Oracle publishes no Instant Client for it.",
     ],
+    sparkle: {
+      edSignature:
+        "HDBHAflOC5kknjMVEnk+qDIjL5dIdhr/AQCHcFjixc8GmeUwsCJ/23wND6UfOucx4ZwDvFJ9+CuRh8QiGdvoAg==",
+      length: 22058213,
+    },
+    windows: {
+      edSignature:
+        "0eTUVzMEU00BUFH5P8tXYMuS+dysAvsTP5G5KMaj1FUYCCCI0ucQw37S41FnMoD138MIalx+Kw5alK+bMBx2Dw==",
+      length: 15855816,
+    },
+    windowsArm64: {
+      edSignature:
+        "e8wgxAjZA8b93TJp+PmYuxJ9taEEl3cULa2t4kwuZz7swh+9iQTKMkbwPBo7pihwDo2FHU61+AWe5QX4wuZpCg==",
+      length: 16265944,
+    },
   },
   {
     version: "0.8.2",
