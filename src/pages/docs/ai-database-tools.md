@@ -24,11 +24,13 @@ DearSQL does this by running a small [MCP](https://modelcontextprotocol.io) serv
 | `profile_table` | Per column of a table: how many values are null, how many distinct, the smallest and largest, and the most common values, over the first 100,000 rows |
 | `diff_schema` | Compares two databases' tables, columns, indexes and foreign keys and lists the statements that would make the first match the second, without running them |
 | `list_tables` | Lists every table and view with its size |
-| `list_connections` | Lists your saved connections, which are open, and the databases on them |
+| `list_connections` | Lists your saved connections, which are open, their tags, and the databases on them |
 | `connect` | Opens one of your saved connections by name |
 | `export_query` | Saves the rows of a read-only query as an Excel file (`.xlsx`) **after you approve the file** |
 | `execute_sql` | Runs a change (`INSERT`, `UPDATE`, `DELETE`, schema changes) **after you approve it** |
-| `add_connection` | Saves a new connection from a URL or file **after you approve it**, then opens it |
+| `add_connection` | Saves a new connection from a URL or file, then opens it: at once for one on your machine, **after you approve it** otherwise |
+| `update_connection` | Renames, retags or recolours a connection the agent added, **after you approve it** |
+| `remove_connection` | Deletes a connection the agent added from your saved connections, **after you approve it**; the database itself is untouched |
 
 When a query is slow, the agent can call `explain_query` instead of guessing. It gets the plan as a short indented tree, with the filter and join conditions, and a list of warnings from fixed rules: a full scan that reads 100,000 rows to keep 2,000, a table read in full once per row of a join, a sort that spilled to disk, or (with `analyze`, read-only statements only) a row estimate ten times off. The warnings are hints to check, not verdicts; an index the agent wants to add still goes through `execute_sql` and your approval.
 
@@ -72,7 +74,9 @@ In a terminal, `dearsql --mcp` only offers `execute_sql` with `--allow-writes`, 
 
 Results come back 50 rows at a time. If there are more, the agent can ask for the next page without re-running the query; a page also stops at about 30 KB of text (the result says so), and a single query stops at 1,000 rows, so a careless `SELECT *` on a huge table can't flood the conversation. Long values (a big JSON or text column) are cut at 200 characters, and the result says so; when you need the whole value, the agent can ask for it with `maxCellChars` set to 0 (`dearsql query --maxCellChars 0` in a terminal).
 
-`connect` opens a saved connection, and naming a closed connection in any other tool opens it the same way. To add one you haven't saved — say, a database the agent just started in Docker — it calls `add_connection` with a URL or a file path, and the chat asks you before saving it (the password isn't shown). Every connection an agent adds gets the `agent` tag and a purple colour, so they sit together in the sidebar and you can tell them from your own; change either in the connection dialog. Saved connections count toward the free tier's limit like any other. With `dearsql --mcp` in a terminal there's no app to ask, so `connect` takes a connection URL or a SQLite, DuckDB or CSV file path instead; that connection lasts until the server stops and is never saved.
+`connect` opens a saved connection, and naming a closed connection in any other tool opens it the same way. To add one you haven't saved — say, a database the agent just started in Docker — it calls `add_connection` with a URL or a file path. A database on your machine (`localhost`, or a file) is saved straight away and the chat says so; anything else waits for you to approve it (the password isn't shown). Saved connections count toward the free tier's limit like any other. With `dearsql --mcp` in a terminal there's no app to ask, so `connect` takes a connection URL or a SQLite, DuckDB or CSV file path instead; that connection lasts until the server stops and is never saved.
+
+Every connection an agent adds is tagged `agent`, or `agent-<label>` when it picks a label such as `agent-docker`, and coloured purple unless it picks another colour, so they sit together in the sidebar apart from your own. `list_connections` marks them as the agent's, so it reuses one instead of adding a duplicate. It can rename, retag, recolour or remove only those, and asks you each time; it can't change or remove yours, or the connection the chat belongs to. The tag is what decides: retag one of the agent's connections and it becomes yours, or tag one of yours `agent` to hand it over.
 
 ## Turning it off
 
