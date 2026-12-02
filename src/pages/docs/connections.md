@@ -25,7 +25,7 @@ Right-click the sidebar and choose **Add Database Connection**, or use the **+**
 | MongoDB | Collections instead of tables |
 | Redis | Keys, with a command console and pub/sub |
 | SQL Server | Databases and schemas |
-| Oracle | Downloads the Instant Client on first use if it's missing |
+| Oracle | Downloads the Instant Client on first use if it's missing. Not available on Windows on ARM, where Oracle publishes no client |
 | Cassandra | Keyspaces |
 | ScyllaDB | Uses the Cassandra backend; port 9042, keyspaces. New keyspaces use `NetworkTopologyStrategy` with one replica, which ScyllaDB's tablets require |
 

@@ -1,6 +1,6 @@
 ---
 import { FREE_SAVED_CONNECTIONS, FREE_WORKSPACES } from "../data/limits";
-import { appImageUrl, dmgUrl, releases, windowsUrl } from "../data/releases";
+import { appImageUrl, dmgUrl, releases, windowsArm64Url, windowsUrl } from "../data/releases";
 import Layout from "../layouts/Layout.astro";
 
 // the newest shipped release: an upcoming entry has no date yet
@@ -9,6 +9,8 @@ const macDmgUrl = dmgUrl(latestRelease.version);
 const linuxAppImageUrl = appImageUrl(latestRelease.version);
 const linuxArmAppImageUrl = appImageUrl(latestRelease.version, "aarch64");
 const winUrl = windowsUrl(latestRelease.version);
+// only once a release ships the arm64 installer
+const winArmUrl = latestRelease.windowsArm64 ? windowsArm64Url(latestRelease.version) : null;
 // platform logos (simple-icons) as masks, so they take the text colour
 const osIcon = (name: string) =>
   `display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;background-color:currentColor;-webkit-mask:url('/icons/${name}.svg') no-repeat center/contain;mask:url('/icons/${name}.svg') no-repeat center/contain;`;
@@ -284,19 +286,30 @@ const currentYear = new Date().getFullYear();
             </div>
           </div>
         </div>
-        <a
-          href={winUrl}
-          data-os="windows"
-          class="os-row flex items-center px-3 py-2 border-b border-surface1 hover:bg-surface1 no-underline gap-2"
-        >
-          <span
-            ><span style={osIcon("windows")}></span>Windows <span
-              class="text-subtext0">({winUrl.endsWith(".exe") ? "installer" : ".msi"})</span
-            ></span
+        <div class="border-b border-surface1">
+          <a
+            href={winUrl}
+            data-os="windows"
+            data-arm64={winArmUrl}
+            class={`os-row flex items-center px-3 ${winArmUrl ? "pt-2 pb-1" : "py-2"} hover:bg-surface1 no-underline gap-2`}
           >
-          {winSize && <span class="text-subtext0 text-xs">[{winSize}]</span>}
-          <span class="os-hint hidden text-xs text-green">&larr; your system</span>
-        </a>
+            <span
+              ><span style={osIcon("windows")}></span>Windows <span
+                class="text-subtext0">({winUrl.endsWith(".exe") ? (winArmUrl ? "installer, x64" : "installer") : ".msi"})</span
+              ></span
+            >
+            {winSize && <span class="text-subtext0 text-xs">[{winSize}]</span>}
+            <span class="os-hint hidden text-xs text-green">&larr; your system</span>
+          </a>
+          {
+            winArmUrl && (
+              <div class="flex items-center gap-2 px-3 pb-2">
+                <span class="text-subtext0 text-xs">or:</span>
+                <a href={winArmUrl} class="text-xs hover:underline">ARM64</a>
+              </div>
+            )
+          }
+        </div>
         <a
           href="https://apps.apple.com/app/id6832471320"
           target="_blank"
@@ -352,6 +365,14 @@ const currentYear = new Date().getFullYear();
             primary.href = row.href;
             if (os === "ios") primary.target = "_blank";
             primary.innerHTML = `&darr; Download for ${label}`;
+            // the user agent says x64 on arm pcs too; chromium tells the truth on request
+            const arm64 = row.dataset.arm64;
+            const uaData = (navigator as any).userAgentData;
+            if (os === "windows" && arm64 && uaData?.getHighEntropyValues) {
+              uaData.getHighEntropyValues(["architecture"]).then((v: { architecture?: string }) => {
+                if (v.architecture === "arm") primary.href = arm64;
+              });
+            }
           }
         }
       </script>

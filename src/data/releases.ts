@@ -16,7 +16,8 @@ export interface Release {
   sparkle?: SparkleInfo & {
     minimumSystemVersion?: string; // defaults to "14.0"
   };
-  windows?: SparkleInfo;
+  windows?: SparkleInfo; // the x64 installer (sparkle:os "windows", what x64 builds read)
+  windowsArm64?: SparkleInfo; // the arm64 installer, from 0.8.3 ("windows-arm64")
 }
 
 export const releases: Release[] = [
@@ -28,6 +29,7 @@ export const releases: Release[] = [
     changes: [
       "SQL, MongoDB and Redis editors (with their unsaved text), table viewers (with their filter, sort and page) and CSV files reopen when you restart DearSQL, including after an update, and each workspace keeps its own. A tab connects only when you switch to it. Turn it off in Settings → Tabs.",
       "Table viewer: a filter that is not valid SQL shows the error instead of \"No rows match the filter\".",
+      "Windows on ARM: a native ARM64 build, with its own installer and updates. Oracle connections are not available there, since Oracle publishes no Instant Client for it.",
     ],
   },
   {
@@ -863,6 +865,10 @@ export function windowsUrl(version: string): string {
   return atLeast(version, FIRST_SETUP_EXE)
     ? `${GITHUB_RELEASE_BASE}/v${version}/DearSQL-x64-setup.exe`
     : `${GITHUB_RELEASE_BASE}/v${version}/DearSQL-x64.msi`;
+}
+
+export function windowsArm64Url(version: string): string {
+  return `${GITHUB_RELEASE_BASE}/v${version}/DearSQL-arm64-setup.exe`;
 }
 
 export function appImageUrl(

@@ -1,9 +1,9 @@
 import type { APIRoute } from "astro";
-import { releases, dmgUrl, windowsUrl, toRfc822 } from "../data/releases";
+import { releases, dmgUrl, windowsUrl, windowsArm64Url, toRfc822 } from "../data/releases";
 
 export const GET: APIRoute = () => {
   const items = releases
-    .filter((r) => r.sparkle || r.windows)
+    .filter((r) => r.sparkle || r.windows || r.windowsArm64)
     .map((r) => {
       const minOS = r.sparkle?.minimumSystemVersion ?? "14.0";
       const changesHtml = r.changes
@@ -31,6 +31,17 @@ export const GET: APIRoute = () => {
         type="application/octet-stream"
         sparkle:os="windows"
 ${r.windows.installerArguments ? `        sparkle:installerArguments="${r.windows.installerArguments}"\n` : ""}      />`);
+      }
+
+      // an arm64 winsparkle prefers this over the generic "windows" (x64) one
+      if (r.windowsArm64) {
+        enclosures.push(`            <enclosure
+        url="${windowsArm64Url(r.version)}"
+        sparkle:edSignature="${r.windowsArm64.edSignature}"
+        length="${r.windowsArm64.length}"
+        type="application/octet-stream"
+        sparkle:os="windows-arm64"
+      />`);
       }
 
       return `        <item>
