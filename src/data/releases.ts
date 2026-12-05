@@ -24,6 +24,15 @@ export const releases: Release[] = [
   // no date yet = upcoming: download links skip it, the changelog says "upcoming", and with
   // no signatures the appcast skips it too. fill in date and signatures at release
   {
+    version: "0.8.4",
+    date: "",
+    changes: [
+      "Assistant: connections the agent adds are tagged \"agent\" and coloured purple, and the agent can list, change and remove its own connections (each change asks you first). Local SQLite, DuckDB and CSV files save without asking.",
+      "Claude Code plugin: the agent can run writes (execute_sql), and Claude Code asks you before each one.",
+      "Table inspector: the Value tab's editor is flat, and the Metadata tab drops the column filter.",
+    ],
+  },
+  {
     version: "0.8.3",
     date: "2026-12-02",
     changes: [
