@@ -325,17 +325,19 @@ const currentYear = new Date().getFullYear();
           >
           <span class="os-hint hidden text-xs text-green">&larr; your system</span>
         </a>
-        <div
+        <a
+          href="https://play.google.com/store/apps/details?id=dev.dearsql.app"
+          target="_blank"
           data-os="android"
-          class="os-row flex items-center px-3 py-2 gap-2 text-subtext0"
+          class="os-row flex items-center px-3 py-2 hover:bg-surface1 no-underline gap-2"
         >
           <span
             ><span style={osIcon("android")}></span>Android <span
-              >(coming soon)</span
+              class="text-subtext0">(Google Play)</span
             ></span
           >
           <span class="os-hint hidden text-xs text-green">&larr; your system</span>
-        </div>
+        </a>
       </div>
       <!-- a prompt for a coding agent: it reads the setup guide and installs and registers the tools -->
       <div class="mt-3 flex items-center gap-2 text-xs flex-wrap">
