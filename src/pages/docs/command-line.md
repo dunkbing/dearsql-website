@@ -92,6 +92,12 @@ claude mcp add dearsql -- dearsql --mcp
 codex mcp add dearsql -- dearsql --mcp
 ```
 
+Or let the agent do it: paste this prompt into it, and it installs DearSQL if needed and registers the tools with itself, following [a guide written for agents](/agent-setup.md):
+
+```
+Set up DearSQL for me by following https://dearsql.dev/agent-setup.md
+```
+
 In Claude Code, the DearSQL plugin does the registration for you and adds a skill that teaches the agent the workflow: search the schema before writing SQL, explain a slow query before suggesting an index, and leave every change to you:
 
 ```

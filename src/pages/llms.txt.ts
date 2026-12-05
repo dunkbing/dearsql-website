@@ -21,7 +21,7 @@ export const GET: APIRoute = () => {
 
 > A native desktop SQL client for SQLite, DuckDB, PostgreSQL, MySQL, MariaDB, MongoDB, Redis, SQL Server, Oracle, Cassandra and Redshift, on macOS, Linux and Windows. The same \`dearsql\` binary also runs in a terminal: \`--tui\` (terminal client), \`--mcp\` (database tools for coding agents) and \`--lsp\` (SQL completion for editors).
 
-Install on macOS (Apple silicon) or Linux, non-interactively: \`curl -fsSL ${SITE}/install.sh | sh\`. Then register the agent tools with \`claude mcp add dearsql -- dearsql --mcp\`. Every page below is plain markdown; all of them in one file: ${SITE}/llms-full.txt
+Install on macOS (Apple silicon) or Linux, non-interactively: \`curl -fsSL ${SITE}/install.sh | sh\`. Then register the agent tools with \`claude mcp add dearsql -- dearsql --mcp\`; the full setup for any agent, Windows included: ${SITE}/agent-setup.md. Every page below is plain markdown; all of them in one file: ${SITE}/llms-full.txt
 
 ${docs}
 
