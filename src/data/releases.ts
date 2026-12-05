@@ -25,13 +25,28 @@ export const releases: Release[] = [
   // no signatures the appcast skips it too. fill in date and signatures at release
   {
     version: "0.8.4",
-    date: "",
+    date: "2026-12-05",
     changes: [
       "Assistant: connections the agent adds are tagged \"agent\" and coloured purple, and the agent can list, change and remove its own connections (each change asks you first). Local SQLite, DuckDB and CSV files save without asking.",
       "Claude Code plugin: the agent can run writes (execute_sql), and Claude Code asks you before each one.",
       "Table inspector: the Value tab's editor is flat, and the Metadata tab drops the column filter.",
       "Agent tools: run_query accepts a plain EXPLAIN of an UPDATE or DELETE, which only plans it; EXPLAIN ANALYZE of a write is still refused.",
     ],
+    sparkle: {
+      edSignature:
+        "QmmIuhYc/8DZGM4Fk0GmczI1v4z2DP5zqrOdFW4G7MVtgcrKsETG+Bzvs5BT+ePAU4RBlhGwPs6WNTc3rItjDA==",
+      length: 22066916,
+    },
+    windows: {
+      edSignature:
+        "LGRW6/Sk6uk2CSw5a0B3lfGRt7RfZp4LSbiC4zMUJ1J/cgbCWgi1EPcN7wcZBuT9g9aG60mruSZwSAUfZuhIAg==",
+      length: 15861876,
+    },
+    windowsArm64: {
+      edSignature:
+        "ceNAx6yTNY4Hjl619QjVlR9Zrh/s7kxTKciEjGgINgEMJO6Q3wFpCswT7d3hA4oF+yEC1oiaA6xgEI5RkGYmBg==",
+      length: 16278190,
+    },
   },
   {
     version: "0.8.3",
