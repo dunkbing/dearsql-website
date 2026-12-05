@@ -56,6 +56,8 @@ You'll see each call appear in the transcript as it happens, and can expand it t
 SELECT 1; DROP TABLE users   -- rejected
 ```
 
+Plain `EXPLAIN` of a write (`EXPLAIN DELETE FROM users`) is allowed, since it only plans the statement; `EXPLAIN ANALYZE` of a write is rejected, because it runs it.
+
 On Redis it accepts read commands (`GET`, `HGETALL`, `SCAN`, `INFO` …), and on MongoDB read commands such as `find`, `aggregate` and `countDocuments` — but not a pipeline that writes with `$out` or `$merge`.
 
 ## Changes need your approval
