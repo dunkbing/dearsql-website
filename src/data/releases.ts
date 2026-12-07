@@ -28,6 +28,7 @@ export const releases: Release[] = [
     date: "",
     changes: [
       "Opening a file (dropped on the window, from the sidebar menu or from Finder) expands it in the sidebar and lists its tables, including a file that is already there. Before, the new connection stayed collapsed, so an Excel workbook seemed not to open.",
+      "Right-click a database or CSV file in the sidebar and choose Show in Finder (Show in Explorer on Windows, Open Containing Folder on Linux) to find it on disk. Excel workbooks now have their own icon instead of SQLite's.",
     ],
   },
   {
