@@ -24,6 +24,13 @@ export const releases: Release[] = [
   // no date yet = upcoming: download links skip it, the changelog says "upcoming", and with
   // no signatures the appcast skips it too. fill in date and signatures at release
   {
+    version: "0.8.5",
+    date: "",
+    changes: [
+      "Opening a file (dropped on the window, from the sidebar menu or from Finder) expands it in the sidebar and lists its tables, including a file that is already there. Before, the new connection stayed collapsed, so an Excel workbook seemed not to open.",
+    ],
+  },
+  {
     version: "0.8.4",
     date: "2026-12-05",
     changes: [
