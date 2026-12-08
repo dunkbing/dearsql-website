@@ -24,6 +24,13 @@ export const releases: Release[] = [
   // no date yet = upcoming: download links skip it, the changelog says "upcoming", and with
   // no signatures the appcast skips it too. fill in date and signatures at release
   {
+    version: "0.8.6",
+    date: "",
+    changes: [
+      "Excel: a sheet whose name starts or ends with a space can be queried. Its table is named without the spaces (\"Sheet A \" is \"Sheet A\"), or gets _2 when another sheet already has that name.",
+    ],
+  },
+  {
     version: "0.8.5",
     date: "2026-12-07",
     changes: [
