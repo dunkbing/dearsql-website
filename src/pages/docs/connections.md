@@ -76,6 +76,8 @@ Authenticate with a **password** or a **private key** (with a passphrase if it h
 
 DearSQL opens the tunnel itself, so it works the same on macOS, Windows, Linux and iPad, with no `ssh` program needed. Host aliases from your `~/.ssh/config` resolve to their HostName, Port, User and IdentityFile. The server's key is checked against your `~/.ssh/known_hosts`: a new server is added on first connect, and a server whose key changed is refused. Jump hosts (`ProxyJump`) and ssh-agent aren't supported; give the key file instead. The tunnel opens when the connection opens and closes with it.
 
+A connection URL can carry the tunnel too, for pasting into the dialog, the `dearsql` command or an agent: add `dearsql_ssh=user@bastion:22` (the port is optional, and the host can be a `~/.ssh/config` alias), then `dearsql_ssh_key=~/.ssh/id_ed25519` for a key or `dearsql_ssh_password=...` for a password (or the key's passphrase), as in `postgres://me@db.internal/shop?dearsql_ssh=me@bastion&dearsql_ssh_key=~/.ssh/id_ed25519`.
+
 ## How credentials are stored
 
 Saved connections live in `~/.dearsql/connections.db`. Passwords — for both the database and SSH — are encrypted with AES-256-GCM using a key derived from a per-install secret. By default that secret lives in `~/.dearsql/master.key`, a file only your user can read. To keep it in your operating system's keystore instead (Keychain on macOS, Credential Manager on Windows, Secret Service on Linux), turn on **Settings → Security → Keep the encryption key in the Keychain**; DearSQL moves the key there and deletes the file, and turning it off moves it back. The keystore may ask for permission when DearSQL reads the key.

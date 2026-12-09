@@ -27,6 +27,7 @@ export const releases: Release[] = [
     version: "0.8.6",
     date: "",
     changes: [
+      "Connection URLs can carry an SSH tunnel (?dearsql_ssh=user@bastion&dearsql_ssh_key=~/.ssh/id_ed25519), so agents and the dearsql command can reach a database behind a bastion host.",
       "Excel: a sheet whose name starts or ends with a space can be queried. Its table is named without the spaces (\"Sheet A \" is \"Sheet A\"), or gets _2 when another sheet already has that name.",
     ],
   },
