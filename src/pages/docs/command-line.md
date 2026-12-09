@@ -35,6 +35,13 @@ To update later, run `dearsql upgrade` (from 0.7.5), or this script again. If `~
 
 On Windows, download the installer from the [home page](/) (x64, or ARM64 for Windows on ARM PCs).
 
+On FreeBSD (14 or later, amd64), install the package as root. `pkg` pulls the libraries it needs from the FreeBSD repository, and it puts `dearsql` in `/usr/local/bin` with a desktop entry:
+
+```bash
+fetch https://github.com/dunkbing/dearsql/releases/latest/download/dearsql-freebsd-amd64.pkg
+pkg install ./dearsql-freebsd-amd64.pkg
+```
+
 ## Installing the `dearsql` command from the app
 
 If you installed the app by hand, open **Settings** (the gear in the title bar) and click **Install 'dearsql' Command** under **Command Line**.
@@ -51,6 +58,7 @@ If you move the app later, click the button again to point the command at the ne
 - On macOS it downloads the new DearSQL.app, checks it's signed by DearSQL's developer, and replaces the app wherever it is, keeping your `dearsql` link as it is. If the app's folder isn't writable (an `/Applications` owned by an administrator), it says so and leaves the old app in place.
 - On Linux it downloads the AppImage, checks its SHA-256 and replaces the one you ran.
 - On Windows it downloads the installer for its architecture (x64 or ARM64) and starts it, which shows its progress, closes the app if it is open and replaces it once `dearsql` has exited.
+- On FreeBSD, run it as root: it downloads the new package, checks its SHA-256 and installs it with `pkg`. The app tells you when an update is out but does not install it itself.
 
 Quit the app before upgrading on macOS and Linux; the running copy keeps the old version until it restarts. The app also updates itself: **Settings → Check for Updates...**.
 
