@@ -55,7 +55,7 @@ const currentYear = new Date().getFullYear();
 
 <Layout
   title="DearSQL — Native Desktop SQL Client for macOS, Linux & Windows"
-  description="Fast, native desktop SQL client for SQLite, DuckDB, PostgreSQL, MySQL, MariaDB, TiDB, CockroachDB, MongoDB, Redis, MSSQL, Oracle, Cassandra, ScyllaDB and Redshift. No Electron. Free tier."
+  description="Fast, native desktop SQL client for SQLite, DuckDB, PostgreSQL, MySQL, MariaDB, TiDB, CockroachDB, MongoDB, Redis, MSSQL, Oracle, Cassandra, ScyllaDB and Redshift, with database tools for coding agents over MCP. No Electron. Free tier."
 >
   <script
     is:inline
@@ -184,6 +184,9 @@ const currentYear = new Date().getFullYear();
       <p class="text-subtext0 text-sm mb-2">
         No Electron. No JVM. No bloat. Built with C++.
       </p>
+      <p class="text-subtext0 text-sm mb-2">
+        For you, and for <a href="#agents" class="hover:underline">your coding agents</a>: your connections as safe database tools over MCP or the command line.
+      </p>
       <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-4">
         <a
           id="primary-download"
@@ -203,7 +206,8 @@ const currentYear = new Date().getFullYear();
           >* SQLite, DuckDB, PostgreSQL, MySQL, MariaDB, TiDB, CockroachDB, MongoDB, Redis, Oracle, MSSQL, Cassandra, ScyllaDB, Redshift, S3 storage</span
         >
         <span>* SSH tunneling & TLS</span>
-        <span>* <a href="/docs/ai-assistant" class="hover:underline">AI agents: Claude Code, Codex, Gemini CLI, Grok, Cursor</a></span>
+        <span>* <a href="#agents" class="hover:underline">Database tools for agents (MCP + CLI)</a></span>
+        <span>* <a href="/docs/ai-assistant" class="hover:underline">In-app chat: Claude Code, Codex, Gemini CLI, Grok, Cursor</a></span>
       </div>
       <p class="text-sm text-subtext0 mb-5">
         DearSQL connects to SQLite, <a href="/duckdb" class="hover:underline">DuckDB</a>, PostgreSQL, MySQL, MariaDB, TiDB, CockroachDB, MongoDB, <a href="/redis" class="hover:underline">Redis</a>, Oracle, MSSQL, Cassandra, ScyllaDB, and Redshift from a single app, and browses <a href="/docs/s3-storage" class="hover:underline">S3-compatible object storage</a> next to them. Browse schemas, edit table data inline, write queries with full syntax highlighting, and route connections through SSH tunnels or TLS/SSL — all from a native C++ interface that starts in under a second. <a href="/compare" class="hover:underline">Compare DearSQL to TablePlus, DBeaver, and DataGrip →</a>
@@ -557,6 +561,24 @@ const currentYear = new Date().getFullYear();
           });
         });
     </script>
+
+    <!-- Agents -->
+    <section id="agents" class="pb-6 border-t border-surface1 pt-4 scroll-mt-4">
+      <h2 class="font-bold mb-2 before:content-['##_']">For your coding agents</h2>
+      <p class="text-sm text-subtext0 mb-2">
+        Your saved connections become tools for Claude Code, Codex, Gemini CLI, Cursor or any MCP client. Credentials and SSH tunnels stay in DearSQL; the agent gets compact text results, not a password.
+      </p>
+      <ul class="text-sm text-subtext0 space-y-1 mb-3">
+        <li>- <span class="text-text">Find before it writes SQL</span>: fuzzy schema search and table descriptions with keys, indexes and foreign keys.</li>
+        <li>- <span class="text-text">Read safely</span>: one read-only statement at a time, paged; a change waits for your approval.</li>
+        <li>- <span class="text-text">Tune with evidence</span>: query plans with warnings, index review, column profiles and schema diffs, with the fix as a statement it doesn't run.</li>
+        <li>- <span class="text-text">Reach real databases</span>: it can open a database by URL, including one behind an SSH bastion; in the app, saving one that isn't on your machine waits for your OK.</li>
+        <li>- <span class="text-text">Wherever the agent runs</span>: <code>dearsql --mcp</code> for MCP clients, plain <code>dearsql query</code> commands for agents with a shell, or the chat tab inside the app.</li>
+      </ul>
+      <p class="text-sm text-subtext0">
+        Setup is one prompt (copy it from the downloads box above), or see <a href="/docs/ai-database-tools" class="hover:underline">the database tools docs</a> for Claude Code, Codex and other clients.
+      </p>
+    </section>
 
     <!-- Features -->
     <section id="features" class="pb-6 border-t border-surface1 pt-4">
