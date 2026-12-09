@@ -31,7 +31,7 @@ Right-click the sidebar and choose **Add Database Connection**, or use the **+**
 
 File-based databases only need a path. Server databases take the usual host, port, user, password and database.
 
-You can also drop a SQLite (`.db`, `.sqlite`, `.sqlite3`), DuckDB (`.duckdb`, `.ddb`) or CSV file anywhere on the window to open it. On macOS and Linux the window is outlined while a file is dragged over it. To find a file again, right-click it in the sidebar and choose **Show in Finder** (**Show in Explorer** on Windows, **Open Containing Folder** on Linux).
+You can also drop a SQLite (`.db`, `.sqlite`, `.sqlite3`), DuckDB (`.duckdb`, `.ddb`) or CSV file anywhere on the window to open it. On macOS and Linux the window is outlined while a file is dragged over it. To find a file again, right-click it in the sidebar and choose **Show in Finder** (**Show in Explorer** on Windows, **Open Containing Folder** on Linux). An opened file is a connection, so on the free tier it counts toward the connection limit: at the limit DearSQL says so instead of opening it (a CSV still opens in its editor).
 
 ## Connecting
 

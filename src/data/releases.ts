@@ -30,6 +30,7 @@ export const releases: Release[] = [
       "Connections an agent saves with the dearsql connect command are tagged agent and coloured purple, like the ones it adds in the app, so they group in the sidebar and the agent can rename or remove them.",
       "DearSQL builds from source on FreeBSD (amd64): the same GTK app as on Linux, with SQLite, DuckDB, PostgreSQL, MySQL, MongoDB, Redis, SQL Server and S3. There is no package yet; build steps are in the repository.",
       "dearsql connect --save-as with the name of a connection the command line or an agent saved now updates it, so a moved SSH jump host or a rotated password can be fixed without the app. A URL with new credentials is tried as given before it replaces the saved ones.",
+      "Opening a database or Excel file at the free tier's connection limit now says so, instead of doing nothing.",
     ],
   },
   {
