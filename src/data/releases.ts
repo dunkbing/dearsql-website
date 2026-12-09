@@ -25,7 +25,7 @@ export const releases: Release[] = [
   // no signatures the appcast skips it too. fill in date and signatures at release
   {
     version: "0.8.7",
-    date: "",
+    date: "2026-12-10",
     changes: [
       "Connections an agent saves with the dearsql connect command are tagged agent and coloured purple, like the ones it adds in the app, so they group in the sidebar and the agent can rename or remove them.",
       "DearSQL runs on FreeBSD 14 and later (amd64): the same GTK app as on Linux, with SQLite, DuckDB, PostgreSQL, MySQL, MongoDB, Redis, SQL Server and S3. Install the package with pkg; dearsql upgrade, run as root, installs later releases, and the app tells you when one is out.",
@@ -33,6 +33,21 @@ export const releases: Release[] = [
       "Opening a database or Excel file at the free tier's connection limit now says so, instead of doing nothing.",
       "Editing a connection that uses an SSH tunnel while it is open no longer saves the tunnel's local address as the database host.",
     ],
+    sparkle: {
+      edSignature:
+        "Gp5pGE9QGXCzB3MGx6JIY8chnig4bjAoiFPLxi/VlDxX2+8IRDG4gk950k3qcNKkXjDJck2NPyymalsgBvKiBw==",
+      length: 22107967,
+    },
+    windows: {
+      edSignature:
+        "/bqJQhAA/D5mSOvDHJbM0IURz0Nm4pht5NhayUvU0GRjzIoxmrNl5ozQnJIQAJq2hjchPo1XyWoDDst+AcwqBg==",
+      length: 15893638,
+    },
+    windowsArm64: {
+      edSignature:
+        "yLET41TC1w94FNTTHJ3BMsooGskDCFscrMkhGHSVQuCMrpKPP0SJXRtY4tdw1T/LKrQHCXg8ggNg+62wV9JKCA==",
+      length: 16301738,
+    },
   },
   {
     version: "0.8.6",
