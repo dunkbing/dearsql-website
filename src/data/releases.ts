@@ -28,6 +28,7 @@ export const releases: Release[] = [
     date: "",
     changes: [
       "Connections an agent saves with the dearsql connect command are tagged agent and coloured purple, like the ones it adds in the app, so they group in the sidebar and the agent can rename or remove them.",
+      "DearSQL builds from source on FreeBSD (amd64): the same GTK app as on Linux, with SQLite, DuckDB, PostgreSQL, MySQL, MongoDB, Redis, SQL Server and S3. There is no package yet; build steps are in the repository.",
     ],
   },
   {
