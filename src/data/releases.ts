@@ -32,11 +32,26 @@ export const releases: Release[] = [
   },
   {
     version: "0.8.6",
-    date: "",
+    date: "2026-12-09",
     changes: [
       "Connection URLs can carry an SSH tunnel (?dearsql_ssh=user@bastion&dearsql_ssh_key=~/.ssh/id_ed25519), so agents and the dearsql command can reach a database behind a bastion host.",
       "Excel: a sheet whose name starts or ends with a space can be queried. Its table is named without the spaces (\"Sheet A \" is \"Sheet A\"), or gets _2 when another sheet already has that name.",
     ],
+    sparkle: {
+      edSignature:
+        "bvykTKyUeGCeU/8SMx6YltRm5p5U6KrjpDvykalqeUHlfXtrBadWv70fxtp1dsY74KjktcDfXSfToD0Km25fBQ==",
+      length: 22070430,
+    },
+    windows: {
+      edSignature:
+        "7Hp2q9J0j44U82wrx8dHQBG3TLQmQPyFEJ19Dq317TxThS8H01Z0KuaKqeWD7DASOkdhf4qhUcFDzCf7kToJBQ==",
+      length: 15868725,
+    },
+    windowsArm64: {
+      edSignature:
+        "J/VrPtes7ZbSw6lcdB0d51uYko/JIesN3zazJ5wQnhe+19fQTuMxm8tho4vuFvk+sQLq9LnHAnagPXaPxLu2Aw==",
+      length: 16275860,
+    },
   },
   {
     version: "0.8.5",
