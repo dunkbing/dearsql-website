@@ -1,6 +1,6 @@
 ---
 import { FREE_SAVED_CONNECTIONS, FREE_WORKSPACES } from "../data/limits";
-import { appImageUrl, dmgUrl, releases, windowsArm64Url, windowsUrl } from "../data/releases";
+import { appImageUrl, dmgUrl, freebsdPkgUrl, releases, windowsArm64Url, windowsUrl } from "../data/releases";
 import Layout from "../layouts/Layout.astro";
 
 // the newest shipped release: an upcoming entry has no date yet
@@ -9,6 +9,7 @@ const macDmgUrl = dmgUrl(latestRelease.version);
 const linuxAppImageUrl = appImageUrl(latestRelease.version);
 const linuxArmAppImageUrl = appImageUrl(latestRelease.version, "aarch64");
 const winUrl = windowsUrl(latestRelease.version);
+const bsdPkgUrl = freebsdPkgUrl(latestRelease.version);
 // only once a release ships the arm64 installer
 const winArmUrl = latestRelease.windowsArm64 ? windowsArm64Url(latestRelease.version) : null;
 // pasted into a coding agent, which follows the guide in public/agent-setup.md
@@ -32,10 +33,11 @@ async function getFileSize(url: string): Promise<string | null> {
   }
 }
 
-const [macSize, linuxSize, winSize] = await Promise.all([
+const [macSize, linuxSize, winSize, bsdSize] = await Promise.all([
   getFileSize(macDmgUrl),
   getFileSize(linuxAppImageUrl),
   getFileSize(winUrl),
+  getFileSize(bsdPkgUrl),
 ]);
 
 const features = [
@@ -66,7 +68,7 @@ const currentYear = new Date().getFullYear();
       "@type": "SoftwareApplication",
       name: "DearSQL",
       applicationCategory: "DeveloperApplication",
-      operatingSystem: "macOS, Linux, Windows",
+      operatingSystem: "macOS, Linux, Windows, FreeBSD",
       softwareVersion: latestRelease.version,
       description:
         "Fast, native desktop SQL client for SQLite, DuckDB, PostgreSQL, MySQL, MariaDB, TiDB, CockroachDB, MongoDB, Redis, Oracle, MSSQL, Cassandra, ScyllaDB, and Redshift. Built with C++ and ImGui. No Electron, no JVM.",
@@ -142,7 +144,7 @@ const currentYear = new Date().getFullYear();
           name: "What platforms does DearSQL run on?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "DearSQL runs natively on macOS (Metal), Linux (OpenGL), and Windows (DirectX). It is built with C++ and ImGui — no Electron or JVM. An iPad and iPhone app (Metal) is on the App Store.",
+            text: "DearSQL runs natively on macOS (Metal), Linux (OpenGL), Windows (DirectX) and FreeBSD (OpenGL). It is built with C++ and ImGui — no Electron or JVM. An iPad and iPhone app (Metal) is on the App Store.",
           },
         },
         {
@@ -316,6 +318,28 @@ const currentYear = new Date().getFullYear();
             )
           }
         </div>
+        <div class="border-b border-surface1">
+          <a
+            href={bsdPkgUrl}
+            data-os="freebsd"
+            class="os-row flex items-center px-3 pt-2 pb-1 hover:bg-surface1 no-underline gap-2"
+          >
+            <span
+              ><span style={osIcon("freebsd")}></span>FreeBSD <span
+                class="text-subtext0">(pkg, amd64)</span
+              ></span
+            >
+            {bsdSize && <span class="text-subtext0 text-xs">[{bsdSize}]</span>}
+            <span class="os-hint hidden text-xs text-green">&larr; your system</span>
+          </a>
+          <div class="flex items-center gap-2 px-3 pb-2">
+            <span class="text-subtext0 text-xs">then, as root:</span>
+            <span class="bg-crust border border-surface1 px-2 py-0.5 text-xs font-mono"
+              ><span class="text-blue">pkg</span> install ./dearsql-freebsd-amd64.pkg</span
+            >
+            <a href="/docs/command-line" class="text-xs hover:underline">docs</a>
+          </div>
+        </div>
         <a
           href="https://apps.apple.com/app/id6832471320"
           target="_blank"
@@ -397,6 +421,8 @@ const currentYear = new Date().getFullYear();
           ? "android"
           : /Mac/.test(ua)
           ? "mac"
+          : /FreeBSD/.test(ua)
+          ? "freebsd"
           : /Win/.test(ua)
             ? "windows"
             : /Linux|X11/.test(ua) && !/Android/.test(ua)
@@ -409,7 +435,7 @@ const currentYear = new Date().getFullYear();
           row?.querySelector(".os-hint")?.classList.remove("hidden");
           row?.classList.add("bg-surface1");
           const primary = document.getElementById("primary-download") as HTMLAnchorElement | null;
-          const label = { mac: "macOS", windows: "Windows", linux: "Linux", ios: "iPad & iPhone" }[os];
+          const label = { mac: "macOS", windows: "Windows", linux: "Linux", freebsd: "FreeBSD", ios: "iPad & iPhone" }[os];
           if (primary && row instanceof HTMLAnchorElement && label) {
             primary.href = row.href;
             if (os === "ios") primary.target = "_blank";
@@ -610,7 +636,7 @@ const currentYear = new Date().getFullYear();
         </div>
         <div>
           <p class="font-bold text-text">What platforms does DearSQL run on?</p>
-          <p class="text-subtext0 mt-1">DearSQL runs natively on macOS (Metal), Linux (OpenGL), and Windows (DirectX). Built with C++ and ImGui — no Electron, no JVM, starts in under a second. An iPad and iPhone app is on the App Store.</p>
+          <p class="text-subtext0 mt-1">DearSQL runs natively on macOS (Metal), Linux (OpenGL), Windows (DirectX) and FreeBSD (OpenGL). Built with C++ and ImGui — no Electron, no JVM, starts in under a second. An iPad and iPhone app is on the App Store.</p>
         </div>
         <div>
           <p class="font-bold text-text">Does DearSQL support SSH tunneling?</p>

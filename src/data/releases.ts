@@ -1010,3 +1010,7 @@ export function toRfc822(isoDate: string): string {
   ];
   return `${days[d.getUTCDay()]}, ${String(d.getUTCDate()).padStart(2, "0")} ${months[d.getUTCMonth()]} ${d.getUTCFullYear()} 00:00:00 +0000`;
 }
+
+export function freebsdPkgUrl(version: string): string {
+  return `${GITHUB_RELEASE_BASE}/v${version}/dearsql-freebsd-amd64.pkg`;
+}
