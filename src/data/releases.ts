@@ -24,6 +24,13 @@ export const releases: Release[] = [
   // no date yet = upcoming: download links skip it, the changelog says "upcoming", and with
   // no signatures the appcast skips it too. fill in date and signatures at release
   {
+    version: "0.8.8",
+    date: "",
+    changes: [
+      "Windows has a portable version: download DearSQL-x64-portable.exe (or the ARM64 one) and run it, with nothing to install. It keeps your connections in your user profile like the installed app, and tells you when a new version is out instead of updating itself.",
+    ],
+  },
+  {
     version: "0.8.7",
     date: "2026-12-10",
     changes: [
@@ -1013,4 +1020,13 @@ export function toRfc822(isoDate: string): string {
 
 export function freebsdPkgUrl(version: string): string {
   return `${GITHUB_RELEASE_BASE}/v${version}/dearsql-freebsd-amd64.pkg`;
+}
+
+// the first release with the portable windows exes (DearSQL-<arch>-portable.exe)
+export const FIRST_PORTABLE_EXE = "0.8.8";
+
+export function windowsPortableUrl(version: string, arch: "x64" | "arm64" = "x64"): string | null {
+  return atLeast(version, FIRST_PORTABLE_EXE)
+    ? `${GITHUB_RELEASE_BASE}/v${version}/DearSQL-${arch}-portable.exe`
+    : null;
 }

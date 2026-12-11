@@ -33,7 +33,7 @@ curl -fsSL https://dearsql.dev/install.sh | sh
 
 To update later, run `dearsql upgrade` (from 0.7.5), or this script again. If `~/.local/bin` isn't on your `PATH`, the script prints the line to add. Check the install with `dearsql --version`.
 
-On Windows, download the installer from the [home page](/) (x64, or ARM64 for Windows on ARM PCs).
+On Windows, download the installer from the [home page](/) (x64, or ARM64 for Windows on ARM PCs). From 0.8.8 there is also a portable exe that runs without installing; `dearsql upgrade` can't replace it, so download the new one from the home page when the app says a version is out.
 
 On FreeBSD (14 or later, amd64), install the package as root. `pkg` pulls the libraries it needs from the FreeBSD repository, and it puts `dearsql` in `/usr/local/bin` with a desktop entry:
 

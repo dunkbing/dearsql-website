@@ -1,6 +1,6 @@
 ---
 import { FREE_SAVED_CONNECTIONS, FREE_WORKSPACES } from "../data/limits";
-import { appImageUrl, dmgUrl, freebsdPkgUrl, releases, windowsArm64Url, windowsUrl } from "../data/releases";
+import { appImageUrl, dmgUrl, freebsdPkgUrl, releases, windowsArm64Url, windowsPortableUrl, windowsUrl } from "../data/releases";
 import Layout from "../layouts/Layout.astro";
 
 // the newest shipped release: an upcoming entry has no date yet
@@ -12,6 +12,9 @@ const winUrl = windowsUrl(latestRelease.version);
 const bsdPkgUrl = freebsdPkgUrl(latestRelease.version);
 // only once a release ships the arm64 installer
 const winArmUrl = latestRelease.windowsArm64 ? windowsArm64Url(latestRelease.version) : null;
+// null before the first release that ships them
+const winPortableUrl = windowsPortableUrl(latestRelease.version);
+const winArmPortableUrl = windowsPortableUrl(latestRelease.version, "arm64");
 // pasted into a coding agent, which follows the guide in public/agent-setup.md
 const agentPrompt = "Set up DearSQL for me by following https://dearsql.dev/agent-setup.md";
 // platform logos (simple-icons) as masks, so they take the text colour
@@ -314,6 +317,15 @@ const currentYear = new Date().getFullYear();
               <div class="flex items-center gap-2 px-3 pb-2">
                 <span class="text-subtext0 text-xs">or:</span>
                 <a href={winArmUrl} class="text-xs hover:underline">ARM64</a>
+                {
+                  winPortableUrl && (
+                    <>
+                      <span class="text-subtext0 text-xs">or portable, no install:</span>
+                      <a href={winPortableUrl} class="text-xs hover:underline">x64</a>
+                      <a href={winArmPortableUrl} class="text-xs hover:underline">ARM64</a>
+                    </>
+                  )
+                }
               </div>
             )
           }
