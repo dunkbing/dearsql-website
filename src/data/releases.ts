@@ -25,10 +25,25 @@ export const releases: Release[] = [
   // no signatures the appcast skips it too. fill in date and signatures at release
   {
     version: "0.8.8",
-    date: "",
+    date: "2026-12-11",
     changes: [
       "Windows has a portable version: download DearSQL-x64-portable.exe (or the ARM64 one) and run it, with nothing to install. It keeps your connections in your user profile like the installed app, and tells you when a new version is out instead of updating itself.",
     ],
+    sparkle: {
+      edSignature:
+        "bN5X6o8yJPaUAG6NY+8o544JbyqFqRsC3Pe6LIrwaN1XUAY4dxGMKl6RWQRO0MfutDgg396SIgBXjQsmZyDSAQ==",
+      length: 22109980,
+    },
+    windows: {
+      edSignature:
+        "VUeZyRJOkNSsE6hp+MKcdp8B3T2bJiXT+82uXMvaVLckBOS4d8hkRrZRoClz48TqCRyfYHx9Rbu5YZ3K9it9BQ==",
+      length: 15890526,
+    },
+    windowsArm64: {
+      edSignature:
+        "gSLVitktmnUaO0JmuDtD82aLPDpDjC2kV7+CunGBuWp/KfywsJ4r23+x1aBUJNN2BFn4HhKOepieTkimb63iAA==",
+      length: 16302386,
+    },
   },
   {
     version: "0.8.7",
