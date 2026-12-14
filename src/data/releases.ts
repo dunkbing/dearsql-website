@@ -25,11 +25,26 @@ export const releases: Release[] = [
   // no signatures the appcast skips it too. fill in date and signatures at release
   {
     version: "0.8.9",
-    date: "",
+    date: "2026-12-14",
     changes: [
       "DearSQL now shows up in Open With for SQLite, DuckDB, CSV and Excel files on macOS, Windows and Linux. It never makes itself the default app for CSV or Excel files.",
       "An Excel workbook opens in one tab, with its sheets as tabs under the grid like in Excel, instead of a table per sheet in the sidebar. The sheet tabs scroll when there are many, and the workbook tab reopens on the sheet you left it on.",
     ],
+    sparkle: {
+      edSignature:
+        "Ut+P2q2gxMeREWpyMRsSh3p/9jcQKvNKUlF7SvG6ONkdN2jI6/pCYIAnv+0zVl3Vm67DstTzTpBovhU+GnYhAA==",
+      length: 22117440,
+    },
+    windows: {
+      edSignature:
+        "h3GTkpYU4A7U0ezCLI/q/AP+EJ6ioHI4s6Wtk3dQdHf47nsrPVc2hGcaweZxFuZOMANwKeuXlgKtF6ANvm8HBg==",
+      length: 15896087,
+    },
+    windowsArm64: {
+      edSignature:
+        "EvjmRRean84GJ54ND5RXF2J+wdubAxohSV1JMZlRF7HoWlRDEYksYaHJbPLcsr3xXLpvmLPAXgAPsYUPyYiIBw==",
+      length: 16311464,
+    },
   },
   {
     version: "0.8.8",
