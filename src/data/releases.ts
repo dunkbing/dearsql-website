@@ -28,7 +28,7 @@ export const releases: Release[] = [
     date: "",
     changes: [
       "DearSQL now shows up in Open With for SQLite, DuckDB, CSV and Excel files on macOS, Windows and Linux. It never makes itself the default app for CSV or Excel files.",
-      "An Excel workbook opens in one tab, with its sheets as tabs under the grid like in Excel, instead of a table per sheet in the sidebar.",
+      "An Excel workbook opens in one tab, with its sheets as tabs under the grid like in Excel, instead of a table per sheet in the sidebar. The sheet tabs scroll when there are many, and the workbook tab reopens on the sheet you left it on.",
     ],
   },
   {
