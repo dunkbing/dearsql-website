@@ -24,6 +24,13 @@ export const releases: Release[] = [
   // no date yet = upcoming: download links skip it, the changelog says "upcoming", and with
   // no signatures the appcast skips it too. fill in date and signatures at release
   {
+    version: "0.8.9",
+    date: "",
+    changes: [
+      "DearSQL now shows up in Open With for SQLite, DuckDB, CSV and Excel files on macOS, Windows and Linux. It never makes itself the default app for CSV or Excel files.",
+    ],
+  },
+  {
     version: "0.8.8",
     date: "2026-12-11",
     changes: [
