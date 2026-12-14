@@ -11,14 +11,14 @@ DearSQL reads and writes Excel workbooks (`.xlsx`). Formulas, charts and pivot t
 
 ## Open a workbook
 
-Choose **Open Excel File...** from the sidebar's context menu, drop a `.xlsx` on the window, or open one from the command line (`dearsql query -c book.xlsx "select ..."`). The workbook shows up in the sidebar as a connection, and each sheet is a table.
+Choose **Open Excel File...** from the sidebar's context menu, drop a `.xlsx` on the window, or open one from the command line (`dearsql query -c book.xlsx "select ..."`). The workbook opens in its own tab on its first sheet, with the sheets as tabs under the grid, like in Excel; each sheet keeps its page, filter and sort while the tab is open. It also shows up in the sidebar as a connection: double-click it there, or choose **Open Workbook** from its context menu, to get back to the tab.
 
 - The header is the first row that holds only text names and spans the columns below it, so a report title or notes above the table are skipped. When there is no such row, the columns are named by their letter (`B`, `C`, ...), like in Excel.
 - Empty columns on the left and blank rows are left out.
 - Each column gets a type from all of its cells: whole numbers are `INTEGER`, other numbers `REAL`, TRUE/FALSE `BOOLEAN`, dates `DATETIME` (shown as `2024-01-02` or `2024-01-02 10:30:00`), and a column that mixes kinds is `TEXT`.
 - Formula cells show the value Excel saved with the file. Error cells such as `#N/A` read as empty (NULL) in a number or date column, so a single error doesn't turn the whole column into text.
 
-Sheets work like any other table: browse them in the table viewer, and join them in the SQL editor:
+In the SQL editor each sheet is a table, so you can query and join them:
 
 ```sql
 SELECT c.city, SUM(o.total)
