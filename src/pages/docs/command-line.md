@@ -158,20 +158,20 @@ echo "SELECT * FROM orders LIMIT 5" | dearsql query -c prod
 | `dearsql describe <table>` | `describe_table` |
 | `dearsql tables` | `list_tables` |
 | `dearsql query <sql>` | `run_query` (read-only) |
-| `dearsql explain_query <sql>` | `explain_query` (the plan, with warnings; `--analyze true` runs a read-only query) |
+| `dearsql explain <sql>` | `explain_query` (the plan, with warnings; `--analyze` runs a read-only query) |
 | `dearsql review_indexes` | `review_indexes` (`--table` for one) |
 | `dearsql explain_finding <code>` | `explain_finding` |
-| `dearsql profile_table <table>` | `profile_table` (`--sample` rows) |
-| `dearsql diff_schema --other-database <db>` | `diff_schema` (`--other-connection` for another server) |
+| `dearsql profile <table>` | `profile_table` (`--sample` rows) |
+| `dearsql diff --other-database <db>` | `diff_schema` (`--other-connection` for another server) |
 | `dearsql exec <sql>` | `execute_sql` |
-| `dearsql export <file.xlsx> <sql>` | `export_query` (a read-only query's rows as an Excel file; `--sheet` names the sheet, `--overwrite true` replaces a file) |
+| `dearsql export <file.xlsx> <sql>` | `export_query` (a read-only query's rows as an Excel file; `--sheet` names the sheet, `--overwrite` replaces a file) |
 | `dearsql list_objects` | `list_objects` (S3: buckets, or one folder with `--bucket`, `--prefix`) |
 | `dearsql read_object <bucket> <key>` | `read_object` (S3: the start of a file as text) |
 | `dearsql copy_object`, `delete_object`, `upload_object`, `download_object` | the same S3 writes; `copy_object --move` moves |
 
 `dearsql connect` with a URL or a file checks the connection and saves it to the app's connection list (the current workspace), unless it is saved already. It is saved under its host and database unless you name it: `dearsql connect "postgres://…" --save-as myapp_prod`. On the free tier it stops saving at the connection limit. A URL or file passed with `-c` is only used for that command. To point a connection you saved this way somewhere new (a moved SSH jump host, a rotated password), run `dearsql connect` again with the new URL and the same `--save-as` name: it connects first, then updates the saved one. Only connections tagged `agent` (the ones the command line and agents save) are updated this way; edit the rest in the app.
 
-`-c` takes a saved connection name, a URL or a file, and `-d` picks the database; set `DEARSQL_CONNECTION` to skip `-c` on every call. SQL can also come on stdin. When a result ends with `cursor: …`, run the same command again with `--cursor` to get the next page. `dearsql tools` prints every command with its options and the guidance the MCP server gives agents, so pointing an agent at it is enough to get started. The tool names work as commands too (`dearsql run_query`).
+`-c` takes a saved connection name, a URL or a file, and `-d` picks the database; set `DEARSQL_CONNECTION` to skip `-c` on every call. SQL can also come on stdin. When a result ends with `cursor: …`, run the same command again with `--cursor` to get the next page. `dearsql tools` prints every command with its options and the guidance the MCP server gives agents, so pointing an agent at it is enough to get started. The tool names work as commands too (`dearsql run_query`). A mistyped command or option fails with exit code 2 and names the closest match (`unknown option --max-row; did you mean --max-rows?`), so an agent can correct itself; a word that is neither a command nor a file never opens the app. On/off options such as `--analyze` and `--overwrite` need no value.
 
 `query` only runs read-only statements. `exec` runs changes, so leave it out of any command allowlist you give the agent and approve each call. Connections marked read-only in DearSQL refuse it.
 
