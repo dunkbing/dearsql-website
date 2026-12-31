@@ -24,6 +24,17 @@ export const releases: Release[] = [
   // no date yet = upcoming: download links skip it, the changelog says "upcoming", and with
   // no signatures the appcast skips it too. fill in date and signatures at release
   {
+    version: "0.8.10",
+    date: "",
+    changes: [
+      "On Windows and Linux, a connection an agent saves with `dearsql connect` now appears in the open app within a couple of seconds, without a relaunch.",
+      "The `dearsql` command stops at an unknown command or flag and suggests the closest match, instead of guessing.",
+      "Agent tool errors no longer show the password of a connection URL.",
+      "The selection border in a query result's first column is the full row height.",
+      "On Windows, clicking minimize, maximize or close in a window that is not maximized no longer hits the button next to it.",
+    ],
+  },
+  {
     version: "0.8.9",
     date: "2026-12-14",
     changes: [
